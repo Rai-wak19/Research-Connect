@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 239 58% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 20% 95%;
+    --secondary-foreground: 222 47% 15%;
+    --muted: 40 15% 94%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 238 45% 95%;
+    --accent-foreground: 239 58% 35%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 89%;
+    --input: 220 15% 86%;
+    --ring: 239 58% 42%;
+    --radius: 0.6rem;
+  }
+
+  .dark {
+    --background: 224 30% 9%;
+    --foreground: 210 40% 96%;
+    --card: 224 27% 12%;
+    --card-foreground: 210 40% 96%;
+    --popover: 224 27% 12%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 235 76% 66%;
+    --primary-foreground: 224 30% 9%;
+    --secondary: 224 22% 18%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 224 22% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 235 30% 22%;
+    --accent-foreground: 235 80% 82%;
+    --destructive: 0 65% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 20% 21%;
+    --input: 224 20% 24%;
+    --ring: 235 76% 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
