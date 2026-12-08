@@ -21,6 +21,8 @@ function LoginFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const noticeParam = searchParams.get("notice");
+  const authErrorParam = searchParams.get("auth_error");
   const {
     register,
     handleSubmit,
@@ -59,6 +61,18 @@ function LoginFormContent() {
         <CardDescription>Access your saved papers, analyses, and research projects.</CardDescription>
       </CardHeader>
       <CardContent>
+        {noticeParam === "pkce_cross_browser" && !errorMsg && (
+          <Alert variant="warning" title="Email link opened in a different browser" className="mb-4">
+            Automatic sign-in could not complete because this link was opened in another browser,
+            device, or after cookies were cleared. If you just confirmed your email, sign in below
+            with your email and password.
+          </Alert>
+        )}
+        {authErrorParam && !errorMsg && (
+          <Alert variant="error" className="mb-4">
+            {authErrorParam}
+          </Alert>
+        )}
         {errorMsg && (
           <Alert variant="error" className="mb-4">
             {errorMsg}

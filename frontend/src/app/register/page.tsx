@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { BookOpenCheck, Loader2 } from "lucide-react";
 import { z } from "zod";
 import { registerSchema } from "@/schemas/forms";
-import { getSupabaseBrowserClient } from "@/lib/supabase";
+import { getAuthCallbackUrl, getSupabaseBrowserClient } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -43,7 +43,7 @@ export default function RegisterPage() {
       password: values.password,
       options: {
         data: { full_name: values.fullName },
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding`,
+        emailRedirectTo: getAuthCallbackUrl("/onboarding"),
       },
     });
 

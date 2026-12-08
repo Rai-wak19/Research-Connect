@@ -24,3 +24,11 @@ export function getSupabaseBrowserClient(): SupabaseClient | null {
   return browserClient;
 }
 
+export function getAuthCallbackUrl(nextPath: string): string {
+  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+  const origin =
+    configuredSiteUrl || (typeof window !== "undefined" ? window.location.origin : "");
+  const safeNext = nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : "/dashboard";
+  return `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`;
+}
+

@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { BookOpenCheck, Loader2 } from "lucide-react";
 import { z } from "zod";
 import { forgotPasswordSchema } from "@/schemas/forms";
-import { getSupabaseBrowserClient } from "@/lib/supabase";
+import { getAuthCallbackUrl, getSupabaseBrowserClient } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,7 +34,7 @@ export default function ForgotPasswordPage() {
       return;
     }
     const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
-      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
+      redirectTo: getAuthCallbackUrl("/reset-password"),
     });
     if (error) {
       setErrorMsg(error.message);
